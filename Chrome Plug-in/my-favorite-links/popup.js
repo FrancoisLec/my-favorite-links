@@ -7,11 +7,13 @@ import {
 const $ = id => document.getElementById(id);
 let data;
 let existing = null;
+let currentWindowId = null;
 
 async function init() {
   data = await loadData();
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const url = tab?.url || "";
+  currentWindowId = tab?.windowId ?? null;
 
   existing = data.links.find(l => l.url === url) || null;
   $("url").value = existing?.url ?? url;
@@ -103,6 +105,14 @@ $("openManager").addEventListener("click", () => {
 
 $("openAbout").addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("about.html") });
+  window.close();
+});
+
+// Only present in popup.html — sidepanel.html has no button to open itself.
+// Must be called synchronously from the click handler (no prior await), or
+// Chrome rejects it for lacking a user gesture.
+$("openSidePanel")?.addEventListener("click", () => {
+  if (currentWindowId != null) chrome.sidePanel.open({ windowId: currentWindowId });
   window.close();
 });
 

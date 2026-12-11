@@ -2,11 +2,12 @@
 
 A lightweight Chrome extension to **save, organize, tag and search** your favorite web links.
 
-![version](https://img.shields.io/badge/version-1.1.0-blue) ![manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
+![version](https://img.shields.io/badge/version-1.2.0-blue) ![manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ## Features
 
 - **Quick popup**: the ★ button (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>) opens a search of your links. Click **+ Add link** to save the current page with a folder, tags and ★ favorite.
+- **Side panel**: click **▥** in the popup to pin your links to a side panel instead — grouped by folder (collapsible) with search and + Add link, so it stays open while you click through several links in the same folder.
 - **Right-click to save**: right-click any page or link and choose *Save to My Favorite Links*.
 - **Folders**: create, rename, delete, and drag tiles between folders.
 - **Tags and search**: tag links, filter by one or more tags, and search instantly by title, URL, folder or tag. Press <kbd>/</kbd> to search.
@@ -44,6 +45,7 @@ Using **⬇ Export** from time to time is still a good idea.
 |---|---|
 | Save current page | ★ button or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> → **+ Add link** → **Save** |
 | Edit or remove current page | ★ button → **✎ Edit this link** → **Update** / **Remove** |
+| Open as a side panel | ★ button → **▥** (grouped by folder, stays open while you browse) |
 | Save a link without opening it | Right-click the link → *Save link to My Favorite Links* |
 | Open the full manager | Popup → **Open all ↗** (or right-click the ★ icon → *Options*) |
 | Search | Type in the search box (press <kbd>/</kbd> in the manager) |
@@ -64,6 +66,7 @@ my-favorite-links/
 │       ├── background.js       ← right-click menus
 │       ├── store.js            ← shared data layer (chrome.storage.local)
 │       ├── popup.html / .js    ← toolbar popup
+│       ├── sidepanel.html/.js  ← side panel view (links grouped by folder)
 │       ├── manager.html/.js/.css ← full manager (tile grid)
 │       ├── about.html / .js    ← about & support page
 │       ├── common.css          ← shared styles and theme
@@ -98,6 +101,7 @@ The extension does not work on Chrome for Android or iPhone, because mobile Chro
 | `activeTab` | Read the title and URL of the page you are saving |
 | `contextMenus` | Add the right-click *Save to My Favorite Links* items |
 | `favicon` | Show site icons from Chrome's own icon cache |
+| `sidePanel` | Let the popup's **▥** button open the side panel view |
 
 ## Releasing a new version
 

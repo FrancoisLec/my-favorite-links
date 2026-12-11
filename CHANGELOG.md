@@ -7,6 +7,11 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-11
+
+### Added
+- **Side panel**: a **▥** button in the popup opens a Chrome side panel with your links grouped by folder (click a folder to expand/collapse it), plus search and + Add link. It stays open while you browse, so you can click through several links in the same folder without reopening anything.
+
 ## [1.1.0] - 2026-11-13
 
 ### Added
@@ -65,7 +70,8 @@ First tracked release.
 - URLs typed without `https://` are now accepted, and the prefix is added automatically.
 - The folder list no longer shows only the currently selected folder.
 
-[Unreleased]: https://github.com/FrancoisLec/my-favorite-links/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/FrancoisLec/my-favorite-links/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/FrancoisLec/my-favorite-links/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/FrancoisLec/my-favorite-links/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/FrancoisLec/my-favorite-links/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/FrancoisLec/my-favorite-links/releases/tag/v1.0.1
